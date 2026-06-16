@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Management Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <div>
+          <h1>Meal Management</h1>
+          <p>
+            Personal dashboard for meal count, bazar costs, and cancellation
+            appeals.
+          </p>
+        </div>
+        <div
+          style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center"
+        >
+          <span class="pill" id="publishLabel"
+            >Published on 1st day / custom day</span
+          >
+          <a class="button admin-link" href="admin/admin.html">Admin Panel</a>
+        </div>
+      </header>
+
+      <div class="notice">
+        <div>
+          <strong>Monthly publish reminder</strong>
+          Total meal summary is published on the 1st of each month or the
+          configured custom date.
+        </div>
+        <button class="button" id="reviewPublishBtn">
+          Review Publish Settings
+        </button>
+      </div>
+
+      <section class="grid summary-grid">
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Total Meal Count</p>
+            <span class="status status-confirmed">Active</span>
+          </div>
+          <p class="value" id="totalMealCount">0</p>
+          <p class="meta">Total meals logged for the current cycle.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Total Meal Rate</p>
+            <span class="status status-confirmed">Stable</span>
+          </div>
+          <p class="value" id="totalMealRate">৳ 0.00</p>
+          <p class="meta">Current average rate per meal.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Total Bazar Cost</p>
+            <span class="status status-pending">Pending</span>
+          </div>
+          <p class="value" id="totalBazarCost">৳ 0.00</p>
+          <p class="meta">Total bazar expenses recorded this cycle.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Bazar Budget</p>
+            <span class="status status-confirmed">Balanced</span>
+          </div>
+          <p class="value" id="bazarBudget">৳ 0.00</p>
+          <p class="meta">Monthly bazar budget for your meal group.</p>
+        </div>
+      </section>
+
+      <section class="grid summary-grid" style="margin-top: 20px">
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Today's Meal Count</p>
+            <span class="status status-confirmed">Live</span>
+          </div>
+          <p class="value" id="todayMealCount">0</p>
+          <p class="meta">Meals consumed today.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Today's Meal Rate</p>
+            <span class="status status-confirmed">Calculated</span>
+          </div>
+          <p class="value" id="todayMealRate">৳ 0.00</p>
+          <p class="meta">Average value for today's meals.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">Today's Bazar</p>
+            <span class="status status-alert">Attention</span>
+          </div>
+          <p class="value" id="todayBazar">৳ 0.00</p>
+          <p class="meta">Bazar cost recorded today.</p>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <p class="card-title">My Bazar Cost</p>
+            <span class="status status-confirmed">Your Share</span>
+          </div>
+          <p class="value" id="myBazarCost">৳ 0.00</p>
+          <p class="meta">Your bazar contribution for the cycle.</p>
+        </div>
+      </section>
+
+      <section class="appeal-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="card-title">Appeal For Meal Cancellation</p>
+              <p class="meta">
+                Submit a cancellation appeal for review before the publication
+                date.
+              </p>
+            </div>
+            <button class="button" id="submitAppealBtn">Submit Appeal</button>
+          </div>
+          <div>
+            <label for="appealReason" class="meta appeal-label">
+              Appeal Reason <span class="required-mark">*</span>
+            </label>
+            <textarea
+              id="appealReason"
+              rows="4"
+              class="appeal-textarea"
+              placeholder="Describe why you need meal cancellation"
+            ></textarea>
+          </div>
+          <p class="meta appeal-note">
+            Once submitted, the request will be reviewed by the admin and
+            reflected in the next monthly summary.
+          </p>
+        </div>
+      </section>
+
+      <section class="invite-section">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="card-title">Invite New Member</p>
+              <p class="meta">
+                Add a new member to your room and send an invitation instantly.
+              </p>
+            </div>
+          </div>
+          <div class="invite-grid">
+            <input id="inviteName" type="text" placeholder="Member name" />
+            <input id="inviteEmail" type="email" placeholder="Member email" />
+            <button class="button" id="inviteSubmitBtn">Send Invitation</button>
+          </div>
+          <div class="member-list">
+            <p class="card-title">Room Members</p>
+            <ul id="memberList" class="member-list-items"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="table-wrapper">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <p class="card-title">Meal Publication Table</p>
+              <p class="meta">
+                Published every month on the 1st day or the selected custom
+                publish date.
+              </p>
+            </div>
+            <span class="pill">Monthly publish</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Meal Count</th>
+                <th>Meal Rate</th>
+                <th>Bazar Cost</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="mealTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <script src="shared_state.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

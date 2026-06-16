@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Hisabi",
+    "slug": "hisabi-mobile",
+    "version": "1.0.0",
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTabletMode": true
+    },
+    "android": {
+      "backgroundColor": "#ffffff"
+    },
+    "web": {
+      "backgroundColor": "#ffffff"
+    },
+    "plugins": []
+  }
+}

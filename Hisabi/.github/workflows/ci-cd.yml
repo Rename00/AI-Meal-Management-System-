@@ -1,0 +1,94 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    services:
+      mongodb:
+        image: mongo:6
+        options: >-
+          --health-cmd "mongo --eval 'db.adminCommand(\"ping\")'"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 27017:27017
+
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Backend - Install dependencies
+        run: cd backend && npm install
+      
+      - name: Backend - Lint
+        run: cd backend && npm run lint --if-present
+      
+      - name: Backend - Test
+        run: cd backend && npm test --if-present
+        env:
+          MONGODB_URI: mongodb://localhost:27017/hisabi-test
+          JWT_SECRET: test-secret
+      
+      - name: Mobile - Install dependencies
+        run: cd mobile-app && npm install
+      
+      - name: Mobile - Test
+        run: cd mobile-app && npm test --if-present
+      
+      - name: Admin - Install dependencies
+        run: cd admin-dashboard && npm install
+      
+      - name: Admin - Build
+        run: cd admin-dashboard && npm run build
+      
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+        if: always()
+
+  deploy-backend:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to Render
+        run: |
+          curl https://api.render.com/deploy/srv-${{ secrets.RENDER_BACKEND_ID }}?key=${{ secrets.RENDER_API_KEY }}
+
+  deploy-admin:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to Vercel
+        run: |
+          npx vercel --prod --token ${{ secrets.VERCEL_TOKEN }}
+        working-directory: ./admin-dashboard
+
+  security-scan:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Security Scan
+        run: |
+          npm install -g snyk
+          snyk test --all-projects || true

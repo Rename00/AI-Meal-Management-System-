@@ -1,0 +1,231 @@
+:root {
+  --bg: #f4f7ff;
+  --card: #ffffff;
+  --surface: #edf2ff;
+  --primary: #1d4ed8;
+  --primary-soft: #eef2ff;
+  --text: #0f172a;
+  --muted: #475569;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --border: #d1d5db;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+.topbar p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.grid {
+  display: grid;
+  gap: 20px;
+}
+.summary-grid {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.05);
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.card-title {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+.value {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.meta {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #fff7ed;
+  border: 1px solid #fde2c7;
+  color: #9a3412;
+  margin-bottom: 22px;
+}
+.notice strong {
+  display: block;
+  margin-bottom: 6px;
+}
+.table-wrapper {
+  overflow-x: auto;
+  margin-top: 28px;
+}
+.appeal-section {
+  margin-top: 28px;
+}
+.invite-section {
+  margin-top: 28px;
+}
+.invite-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 14px;
+  align-items: end;
+}
+.invite-grid input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+}
+.member-list {
+  margin-top: 22px;
+}
+.member-list-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.member-list-items li {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #f8fbff;
+  border: 1px solid #e2e8f0;
+  color: var(--text);
+}
+.appeal-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text);
+}
+.required-mark {
+  color: var(--danger);
+}
+.appeal-textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 1rem;
+  color: var(--text);
+}
+.appeal-note {
+  margin-top: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+th,
+td {
+  padding: 16px 18px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+th {
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+tbody tr:hover {
+  background: #f8fbff;
+}
+.status {
+  display: inline-flex;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.status-confirmed {
+  color: #14532d;
+  background: rgba(22, 163, 74, 0.12);
+}
+.status-pending {
+  color: #92400e;
+  background: rgba(245, 158, 11, 0.12);
+}
+.status-alert {
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.12);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 14px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .topbar,
+  .notice {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

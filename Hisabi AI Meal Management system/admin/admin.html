@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Meal Management</title>
+    <link rel="stylesheet" href="admin_style.css" />
+  </head>
+  <body>
+    <div class="admin-container">
+      <header class="admin-header">
+        <div>
+          <h1>Admin Control Panel</h1>
+          <p>
+            Manage meal publishing, appeals, budgets, and meal entries from one
+            place.
+          </p>
+        </div>
+        <span class="admin-pill">Admin Dashboard</span>
+        <a class="admin-button" href="../index.html">User Dashboard</a>
+      </header>
+
+      <section class="admin-grid admin-stats-grid">
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <p class="admin-card-title">Approve Appeals</p>
+            <span class="admin-status admin-status-pending">Needs review</span>
+          </div>
+          <p class="admin-value" id="pendingAppeals">3</p>
+          <p class="admin-meta">Pending meal cancellation appeals.</p>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <p class="admin-card-title">Meal Entries</p>
+            <span class="admin-status admin-status-active">Current</span>
+          </div>
+          <p class="admin-value" id="mealEntryCount">24</p>
+          <p class="admin-meta">Meal records available for review.</p>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <p class="admin-card-title">Bazar Budget</p>
+            <span class="admin-status admin-status-confirmed">Configured</span>
+          </div>
+          <p class="admin-value" id="adminBudget">৳ 7,200</p>
+          <p class="admin-meta">Current budget for the active meal cycle.</p>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <p class="admin-card-title">Publish Date</p>
+            <span class="admin-status admin-status-info">Scheduled</span>
+          </div>
+          <p class="admin-value" id="publishDate">1st of month</p>
+          <p class="admin-meta">Date when the monthly summary is published.</p>
+        </div>
+      </section>
+
+      <section class="admin-card admin-panel-card">
+        <div class="admin-card-header">
+          <div>
+            <p class="admin-card-title">Publish Settings</p>
+            <p class="admin-meta">
+              Change the monthly publish schedule and toggle auto-publish.
+            </p>
+          </div>
+          <button
+            class="admin-button admin-button-primary"
+            id="savePublishSettingsBtn"
+          >
+            Save
+          </button>
+        </div>
+
+        <div class="admin-field-row">
+          <label for="publishDaySelect">Publish day</label>
+          <select id="publishDaySelect">
+            <option value="1st">1st of month</option>
+            <option value="5th">5th of month</option>
+            <option value="10th">10th of month</option>
+            <option value="custom">Custom date</option>
+          </select>
+        </div>
+
+        <div class="admin-field-row">
+          <label for="customPublishDate">Custom publish date</label>
+          <input type="date" id="customPublishDate" />
+        </div>
+
+        <div class="admin-field-row admin-toggle-row">
+          <span>Auto publish summary</span>
+          <label class="admin-switch">
+            <input type="checkbox" id="autoPublishToggle" checked />
+            <span class="admin-slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="admin-grid admin-table-grid">
+        <div class="admin-card admin-list-card">
+          <div class="admin-card-header">
+            <p class="admin-card-title">Pending Appeals</p>
+            <span class="admin-status admin-status-alert">Review</span>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Date</th>
+                <th>Reason</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="appealTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="admin-card admin-list-card">
+          <div class="admin-card-header">
+            <p class="admin-card-title">Meal Entry Management</p>
+            <span class="admin-status admin-status-active">Editable</span>
+          </div>
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Meal Count</th>
+                <th>Bazar Cost</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="mealManageTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-card admin-panel-card">
+        <div class="admin-card-header">
+          <div>
+            <p class="admin-card-title">Budget Control</p>
+            <p class="admin-meta">
+              Update the monthly bazar budget and view remaining allocation.
+            </p>
+          </div>
+          <button class="admin-button" id="updateBudgetBtn">Update</button>
+        </div>
+
+        <div class="admin-field-row">
+          <label for="budgetAmount">Budget amount</label>
+          <input type="number" id="budgetAmount" min="0" />
+        </div>
+
+        <div class="admin-field-row">
+          <label>Remaining budget</label>
+          <p class="admin-value" id="remainingBudget">৳ 2,145</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="../shared_state.js"></script>
+    <script src="admin_script.js"></script>
+  </body>
+</html>

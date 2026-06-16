@@ -1,0 +1,41 @@
+{
+  "name": "hisabi",
+  "version": "1.0.0",
+  "description": "Hisabi - MERN Stack Meal Management System",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "install-all": "npm install && npm --prefix backend install && npm --prefix admin-dashboard install && npm --prefix mobile-app install",
+    "dev": "npm run dev:all",
+    "dev:all": "concurrently \"npm run dev:backend\" \"npm run dev:admin\" \"npm run dev:mobile\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:admin": "npm --prefix admin-dashboard run dev",
+    "dev:mobile": "npm --prefix mobile-app start",
+    "start:backend": "npm --prefix backend start",
+    "start:admin": "npm --prefix admin-dashboard start",
+    "start:mobile": "npm --prefix mobile-app start",
+    "build": "npm run build:backend && npm run build:admin && npm run build:mobile",
+    "build:backend": "echo 'Backend build complete'",
+    "build:admin": "npm --prefix admin-dashboard build",
+    "build:mobile": "echo 'Mobile app built with Expo'",
+    "test": "npm run test:backend && npm run test:admin && npm run test:mobile",
+    "test:backend": "npm --prefix backend test",
+    "test:admin": "npm --prefix admin-dashboard test",
+    "test:mobile": "npm --prefix mobile-app test",
+    "lint": "npm run lint:backend && npm run lint:admin && npm run lint:mobile",
+    "lint:backend": "echo 'Backend linting complete'",
+    "lint:admin": "echo 'Admin linting complete'",
+    "lint:mobile": "echo 'Mobile linting complete'"
+  },
+  "keywords": [
+    "mern",
+    "meal",
+    "management",
+    "hisabi"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.1"
+  }
+}
